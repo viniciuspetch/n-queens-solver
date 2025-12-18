@@ -9,6 +9,11 @@ def print_solution(n, solution):
 
 
 def check_diagonal(i, j, solution):
+    """
+    Checks if a queen on row i, column j conflicts with the other queens on the given solution.
+
+    Returns true if there's no conflict or false otherwise
+    """
     diagp = j
     diagm = j
     for k in range(1, i + 1):
@@ -19,14 +24,16 @@ def check_diagonal(i, j, solution):
     return True
 
 
-def set_layer(n, i, solution):
-    for j in range(0, n):
+def set_layer(n, i, solution, options):
+    for index, j in enumerate(options):
         if j in solution:
             continue
         if not check_diagonal(i, j, solution):
             continue
         solution[i] = j
-        found = set_layer(n, i + 1, solution)
+        updatedOptions = options.copy()
+        updatedOptions.pop(index)
+        found = set_layer(n, i + 1, solution, updatedOptions)
         if found:
             return True
         solution[i] = None
@@ -42,7 +49,7 @@ def main():
         return
     n = int(sys.argv[1])
     print(f"Solving for {sys.argv[1]} queens")
-    set_layer(n, 0, [None for _i in range(0, n)])
+    set_layer(n, 0, [None for _i in range(0, n)], [i for i in range(0, n)])
     stop = timeit.default_timer()
     print("Time: ", stop - start)
 
