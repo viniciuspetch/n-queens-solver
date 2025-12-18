@@ -1,7 +1,3 @@
-"""
-
-"""
-
 import sys
 import timeit
 
@@ -30,13 +26,12 @@ def set_layer(n, i, solution):
         if not check_diagonal(i, j, solution):
             continue
         solution[i] = j
-        # print_solution(n, solution)
         found = set_layer(n, i + 1, solution)
         if found:
             return True
         solution[i] = None
     if i > n - 1:
-        print("found solution")
+        print("Found solution")
         print_solution(n, solution)
         return True
 
@@ -47,7 +42,7 @@ def main():
         return
     n = int(sys.argv[1])
     print(f"Solving for {sys.argv[1]} queens")
-    set_layer(n, 0, [None for i in range(0, n)])
+    set_layer(n, 0, [None for _i in range(0, n)])
     stop = timeit.default_timer()
     print("Time: ", stop - start)
 
