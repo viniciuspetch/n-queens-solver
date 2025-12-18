@@ -14,13 +14,13 @@ def check_diagonal(i, j, solution):
 
     Returns true if there's no conflict or false otherwise
     """
-    diagp = j
-    diagm = j
-    for k in range(1, i + 1):
+    diagp = j + 1
+    diagm = j - 1
+    for k in range(i - 1, 0, -1):
+        if solution[k] == diagp or solution[k] == diagm:
+            return False
         diagp += 1
         diagm -= 1
-        if solution[i - k] == diagp or solution[i - k] == diagm:
-            return False
     return True
 
 
@@ -39,6 +39,7 @@ def set_layer(n, i, solution, options):
         print("Found solution")
         print_solution(n, solution)
         return True
+    return False
 
 
 def main():
