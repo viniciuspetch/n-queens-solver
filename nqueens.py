@@ -26,16 +26,14 @@ def check_diagonal(i, j, solution):
 
 def set_layer(n, i, solution, options):
     for index, j in enumerate(options):
-        if j in solution:
-            continue
         if not check_diagonal(i, j, solution):
             continue
         solution[i] = j
-        updatedOptions = options.copy()
-        updatedOptions.pop(index)
-        found = set_layer(n, i + 1, solution, updatedOptions)
+        options.pop(index)
+        found = set_layer(n, i + 1, solution, options)
         if found:
             return True
+        options.insert(index, j)
         solution[i] = None
     if i > n - 1:
         print("Found solution")
